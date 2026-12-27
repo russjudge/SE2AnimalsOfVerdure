@@ -1,0 +1,7 @@
+<Project>
+  <!-- Kept apart from the plugin's own bin and obj. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$([System.IO.Path]::GetTempPath())se2-animals-tests\obj\</BaseIntermediateOutputPath>
+    <OutputPath>$([System.IO.Path]::GetTempPath())se2-animals-tests\bin\</OutputPath>
+  </PropertyGroup>
+</Project>

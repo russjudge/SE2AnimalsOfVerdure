@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Game2Dir.local.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Optimize>true</Optimize>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Tuning.cs;..\Species.cs;..\Clips.cs;..\Animal.cs;..\Board.cs;..\Hearing.cs;..\Zoo*.cs" />
+    <Reference Include="$(Game2Dir)\VRage.Library.dll" Private="true" />
+  </ItemGroup>
+</Project>
