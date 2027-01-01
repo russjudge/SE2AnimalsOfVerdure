@@ -4,8 +4,11 @@ What changed with each commit, newest first. Changes that are not in a commit ye
 
 ## Not committed yet
 
-Not tried in the game yet:
 
+
+- Fixed a crash report when quitting the game: after the world closed, the plugin stopped listening for the player's
+  injuries on a body the game had already taken apart (`ServerSide.Watch`). It now asks the game first whether the body
+  still exists.
 - Simiwisp and Glacilop walk and run to the Lupraxi's step recording (`LupraxiPatter.wav`), a little softer.
 - The Gazelith, the Simiwisp and the Glacilop are models made elsewhere (`Art\wide-alien-gazelle.glb`, `Art\Alien Monkey.glb`,
   `Art\alien-rabbit.glb`). Gazelith and Simiwisp keep their own movements, with longer strides for their speed; the Simiwisp

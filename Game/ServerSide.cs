@@ -274,10 +274,12 @@ internal sealed class ServerSide : ISurroundings
     {
         if (ReferenceEquals(player, _watched))
             return;
-        if (_watched?.CompositionData != null)
+        // A body the game has taken apart (the world closing, the game quitting) has dropped its listeners itself,
+        // and the game takes asking it again for an error that ends in a crash report.
+        if (_watched != null && Keen.VRage.DCS.Signals.EntityInternalSignalsApi.Constructed(_watched))
             CharacterHitReceiverComponent.OnDamageFromSourceSignal.Unsubscribe(_watched, OnPlayerHurt);
         _watched = player;
-        if (player != null)
+        if (player != null && Keen.VRage.DCS.Signals.EntityInternalSignalsApi.Constructed(player))
             CharacterHitReceiverComponent.OnDamageFromSourceSignal.Subscribe(player, OnPlayerHurt);
     }
 
